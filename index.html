@@ -1,106 +1,561 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Basic -->
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Master the Market – Beginner's Guide</title>
-  <meta name="description" content="100% free stock market education. Learn chart reading, technical analysis, and risk management. No buy/sell tips. For learning purpose only.">
-  <link rel="canonical" href="https://example.com/">
-
-  <!-- Performance -->
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&display=swap" rel="stylesheet">
-
-  <!-- Favicons (optional) -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Master the Market – Beginner's Guide">
-  <meta property="og:description" content="Learn charts & risk management. No buy/sell tips. 100% educational.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://example.com/">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop">
-
-  <!-- Minimal CSS (inline for speed) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gujarati Trader ( Jiga Bhai )</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root{
-      --bg1:#0c0c1d;
-      --bg2:#1a1a2b;
-      --brand: #00f0ff;
-      --brand-2:#00f0ff;
-      --text:#ffffff;
-      --muted:#b5b5c3;
+    /* Base reset and typography */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0}
-    body{
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      color:var(--text);
-      background:
-        linear-gradient(135deg, rgba(0,0,0,.45), rgba(0,0,0,.45)),
-        url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1600&auto=format&fit=crop') no-repeat center/cover fixed;
-      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      min-height:100vh;
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #09090b;
+      color: #ffffff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
     }
-    .container{
-      max-width:520px; margin:0 auto; padding:24px 18px; text-align:center; min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-      backdrop-filter: saturate(130%);
+
+    /* Ambient warm golden background radial glow */
+    .ambient-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      background: 
+        radial-gradient(circle at 22% 38%, rgba(161, 122, 34, 0.14) 0%, rgba(9, 9, 11, 0) 48%),
+        radial-gradient(circle at 50% 42%, rgba(234, 179, 8, 0.08) 0%, rgba(9, 9, 11, 0) 58%);
+      z-index: 0;
     }
-    .badge{display:inline-block; font-size:.78rem; padding:6px 10px; border:1px solid #2a2a3a; border-radius:999px; color:#d6eaff; background:rgba(0,240,255,.08); margin-bottom:14px}
-    h1{font-size:1.9rem; line-height:1.2; margin:6px 0 10px; background:linear-gradient(90deg,var(--brand-2),var(--brand)); -webkit-background-clip:text; background-clip:text; color:transparent;}
-    .sub{font-size:1rem; color:var(--muted); margin:0 auto 16px; max-width:36ch}
-    .pill{
-      display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background:rgba(0,255,153,.07); border:1px dashed rgba(0,255,153,.35); color:#d8ffe9; font-size:.9rem; margin:6px 0 18px;
+
+    /* Top Ticker Bar */
+    .ticker-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background-color: #0c0d0f;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
     }
-    ul.bullets{list-style:none; padding:0; margin:0 0 18px}
-    ul.bullets li{margin:8px 0; color:#e9eef9}
-    .cta{
-      display:inline-block; text-decoration:none; background:var(--brand); color:#041b14; padding:14px 18px; font-weight:700; border-radius:12px; box-shadow:0 0 0 0 rgba(0,255,153,.6); transform:translateZ(0);
-      transition:transform .15s ease;
-      animation:pulse 1.6s infinite;
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      animation: tickerScroll 28s linear infinite;
     }
-    .cta:active{transform:scale(.98)}
-    @keyframes pulse{
-      0%{box-shadow:0 0 0 0 rgba(0,255,153,.55)}
-      70%{box-shadow:0 0 0 20px rgba(0,255,153,0)}
-      100%{box-shadow:0 0 0 0 rgba(0,255,153,0)}
+
+    .ticker-track:hover {
+      animation-play-state: paused;
     }
-    .fineprint{font-size:.86rem; color:var(--muted); margin:18px auto 0; max-width:44ch}
-    .disclaimer{font-size:.78rem; color:#9aa4b2; margin:18px auto 0; max-width:50ch}
-    .safe{display:flex; align-items:center; justify-content:center; gap:8px; margin-top:14px; color:#a1ffd6; font-size:.9rem}
-    .shield{width:18px; height:18px; display:inline-block; border-radius:4px; background:linear-gradient(135deg,#0df,#0f9)}
-    footer{opacity:.8; margin-top:22px; font-size:.78rem; color:#9aa4b2}
+
+    .ticker-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-right: 42px;
+    }
+
+    .ticker-up {
+      color: #22c55e;
+    }
+
+    .ticker-down {
+      color: #f87171;
+    }
+
+    @keyframes tickerScroll {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    /* Main Card Container */
+    .main-card {
+      position: relative;
+      width: 100%;
+      max-width: 430px;
+      background: linear-gradient(180deg, #111114 0%, #0e0e11 100%);
+      border: 1px solid rgba(234, 179, 8, 0.34);
+      border-radius: 26px;
+      box-shadow: 
+        0 0 45px rgba(234, 179, 8, 0.06),
+        0 20px 50px rgba(0, 0, 0, 0.75);
+      padding: 46px 26px 32px 26px;
+      z-index: 10;
+    }
+
+    /* Overlapping Top Coral-Red Badge */
+    .top-pill-badge {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, #ff6363 0%, #f04854 100%);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 18px rgba(244, 63, 94, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Avatar Wrapper & Golden Arc Ring */
+    .avatar-wrapper {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Partial golden arc ring around avatar */
+    .avatar-gold-arc {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: #facc15;
+      border-right-color: #eab308;
+      transform: rotate(-18deg);
+      box-shadow: 0 0 16px rgba(234, 179, 8, 0.25);
+      pointer-events: none;
+    }
+
+    .avatar-circle {
+      width: 108px;
+      height: 108px;
+      border-radius: 50%;
+      overflow: hidden;
+      background-color: #18181b;
+      position: relative;
+      border: 2px solid #18181b;
+    }
+
+    .avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Blue Verified Checkmark */
+    .verified-badge {
+      position: absolute;
+      bottom: 2px;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      background-color: #1d9bf0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #111114;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Main Title */
+    .channel-title {
+      color: #f4cf57;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
+      letter-spacing: -0.01em;
+    }
+
+    /* Subtitles */
+    .channel-tags {
+      color: #9ca3af;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .channel-desc {
+      color: #a1a1aa;
+      font-size: 13.5px;
+      font-weight: 400;
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 6px;
+      max-width: 340px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Feature Pills Row */
+    .feature-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .feature-pill {
+      background-color: #19191d;
+      border: 1px solid #26262b;
+      color: #d4d4d8;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    /* Primary Golden CTA Button */
+    .cta-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f9df6b 0%, #e5bc41 100%);
+      color: #111114;
+      font-size: 16.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 0 26px rgba(234, 179, 8, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+      cursor: pointer;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-1.5px);
+      box-shadow: 0 4px 32px rgba(234, 179, 8, 0.48);
+      filter: brightness(1.03);
+    }
+
+    .cta-button:active {
+      transform: scale(0.985);
+    }
+
+    /* 3-Column Stats Box */
+    .stats-box {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: #161619;
+      border: 1px solid #242429;
+      border-radius: 14px;
+      padding: 15px 10px;
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .stat-value {
+      color: #f4cf57;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      color: #8e8e98;
+      font-size: 11px;
+      font-weight: 500;
+      margin-top: 4px;
+    }
+
+    /* Live Social Proof Line */
+    .live-proof {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 18px;
+      color: #22c55e;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #22c55e;
+      animation: pulseDot 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+    }
+
+    /* Testimonial Quote Box (gujrati02.png) */
+    .testimonial-box {
+      background-color: #18181b;
+      border-left: 3px solid #eab308;
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .testimonial-text {
+      color: #d4d4d8;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.55;
+    }
+
+    .testimonial-author {
+      color: #eab308;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 9px;
+    }
+
+    /* Disclaimer Footer (gujrati02.png) */
+    .disclaimer-text {
+      color: #71717a;
+      font-size: 10.5px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-align: center;
+      margin-top: 18px;
+      padding: 0 4px;
+    }
+
+    /* Subtle Toast Notification for Demo Click */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #18181b;
+      border: 1px solid rgba(234, 179, 8, 0.5);
+      color: #f4cf57;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .toast-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
-  <main class="container">
-    <span class="badge">100% Educational • Policy Safe</span>
-    <h1>Master the Market – Beginner's Guide</h1>
-    <p class="sub">Master the basics with beginner-friendly lessons</p>
+  <!-- Background radial glow -->
+  <div class="ambient-glow"></div>
 
-    <div class="pill">🚫 No Buy/Sell Tips • ✅ For Learning Purpose Only</div>
+  <!-- 1. Top Scrolling Ticker Bar -->
+  <header class="ticker-bar" aria-label="Market Indices Ticker">
+    <div class="ticker-track" id="tickerTrack">
+      <!-- First Set -->
+      <span class="ticker-item ticker-up">NIFTY 50 ▲ 24,812.30 (+0.62%)</span>
+      <span class="ticker-item ticker-down">BANK NIFTY ▼ 51,240.15 (-0.28%)</span>
+      <span class="ticker-item ticker-up">SENSEX ▲ 81,455.90 (+0.71%)</span>
+      <span class="ticker-item ticker-up">NIFTY 50 ▲ 24,812.30 (+0.62%)</span>
+      <span class="ticker-item ticker-down">BANK NIFTY ▼ 51,240.15 (-0.28%)</span>
+      <span class="ticker-item ticker-up">SENSEX ▲ 81,455.90 (+0.71%)</span>
+      <!-- Duplicate Set for Seamless Loop -->
+      <span class="ticker-item ticker-up">NIFTY 50 ▲ 24,812.30 (+0.62%)</span>
+      <span class="ticker-item ticker-down">BANK NIFTY ▼ 51,240.15 (-0.28%)</span>
+      <span class="ticker-item ticker-up">SENSEX ▲ 81,455.90 (+0.71%)</span>
+      <span class="ticker-item ticker-up">NIFTY 50 ▲ 24,812.30 (+0.62%)</span>
+      <span class="ticker-item ticker-down">BANK NIFTY ▼ 51,240.15 (-0.28%)</span>
+      <span class="ticker-item ticker-up">SENSEX ▲ 81,455.90 (+0.71%)</span>
+    </div>
+  </header>
 
-    <ul class="bullets" aria-label="What you'll learn">
-      <li>• Chart basics & risk rules (no return promises)</li>
-      <li>• How to read trends without speculation</li>
-      <li>• Market discipline & common mistakes</li>
-    </ul>
+  <!-- Main Centered Wrapper -->
+  <main class="relative z-10 flex items-center justify-center min-h-[calc(100vh-34px)] px-4 py-12">
+    <!-- 3. Main Centered Card -->
+    <section class="main-card">
+      <!-- Top Overlapping Pill Badge -->
+      <div class="top-pill-badge">
+        <span>🔥</span>
+        <span>Limited Free Slots Today</span>
+      </div>
 
-    <!-- CTA goes to a page-specific bridge -->
-    <a class="cta" href="bridge-lp77.html" rel="nofollow">Start Learning</a>
+      <!-- 4. Profile Avatar with Golden Ring & Blue Verified Badge -->
+      <div class="avatar-wrapper">
+        <div class="avatar-gold-arc"></div>
+        <div class="avatar-circle">
+          <!-- REPLACE PROFILE IMAGE URL BELOW -->
+          <img
+            id="profileAvatarImg"
+            src="gujarati.jpeg"
+            alt="Gujarati Trader Profile"
+            onerror="this.onerror=null;this.src='https://placehold.co/220x220/18181b/f4cf57?text=GT';"
+          />
+        </div>
+        <!-- Blue Verified Checkmark -->
+        <div class="verified-badge" title="Verified Channel">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </div>
+      </div>
 
-    <div class="safe"><span class="shield" aria-hidden="true"></span> Ad Policy Friendly Content</div>
+      <!-- 5. Title & Subtitle -->
+      <h1 class="channel-title">Gujarati Trader ( Jiga Bhai<br />)</h1>
+      <p class="channel-tags">Intraday • Swing • Positional Calls</p>
+      <p class="channel-desc">
+        Daily accurate market updates seedha apne Telegram par
+      </p>
 
-    <p class="fineprint">We focus on concepts & frameworks suitable for beginners.</p>
-    <p class="disclaimer"><em>This website is for educational purposes only. We do not provide investment, trading, or financial advice.</em></p>
+      <!-- 6. 3 Feature Pills Row -->
+      <div class="feature-pills">
+        <div class="feature-pill">
+          <span>📊</span>
+          <span>Live Analysis</span>
+        </div>
+        <div class="feature-pill">
+          <span>⚡</span>
+          <span>Fast Alerts</span>
+        </div>
+        <div class="feature-pill">
+          <span>🔒</span>
+          <span>Secure Channel</span>
+        </div>
+      </div>
 
-    <footer>© <span id="y"></span> Market Basics Learning Hub</footer>
+      <!-- 7. Primary CTA Button -->
+      <a
+        href="https://t.me/+tLexR3NlWB5mMWY1"
+        target="_blank"
+        rel="noopener noreferrer"
+        id="joinBtn"
+        class="cta-button"
+      >
+        <span>🚀</span>
+        <span>Join Channel Now</span>
+      </a>
+
+      <!-- 8. 3-Column Stats Box -->
+      <div class="stats-box">
+        <div>
+          <div class="stat-value">92%</div>
+          <div class="stat-label">Accuracy*</div>
+        </div>
+        <div>
+          <div class="stat-value">15K+</div>
+          <div class="stat-label">Members</div>
+        </div>
+        <div>
+          <div class="stat-value">Daily</div>
+          <div class="stat-label">Free Calls</div>
+        </div>
+      </div>
+
+      <!-- 9. Live Social Proof Line -->
+      <div class="live-proof">
+        <span class="live-dot"></span>
+        <span><span id="joinedCount">153</span> people joined in last hour</span>
+      </div>
+
+      <!-- 10. Testimonial Quote Box (from gujrati02.png) -->
+      <div class="testimonial-box">
+        <p class="testimonial-text">
+          "Roz ke calls bahut accurate hote hain, intraday mein kaafi help milti hai."
+        </p>
+        <p class="testimonial-author">— Rahul S., Member</p>
+      </div>
+
+      <!-- Secondary Identical Golden CTA Button -->
+      <a
+        href="https://t.me/+tLexR3NlWB5mMWY1"
+        target="_blank"
+        rel="noopener noreferrer"
+        id="joinBtnBottom"
+        class="cta-button"
+      >
+        <span>🚀</span>
+        <span>Join Channel Now</span>
+      </a>
+
+      <!-- 11. Disclaimer Footer (from gujrati02.png) -->
+      <p class="disclaimer-text">
+        *Past performance is not indicative of future results. Trading in stock market involves risk. This is not investment advice — trade at your own discretion.
+      </p>
+    </section>
   </main>
 
+  <!-- Custom Non-Alert Toast Message -->
+  <div id="toastBanner" class="toast-banner">
+    Redirecting to Gujarati Trader Telegram Channel...
+  </div>
+
   <script>
-    document.getElementById('y').textContent = new Date().getFullYear();
+    // Subtle live counter increment for social proof line
+    document.addEventListener('DOMContentLoaded', () => {
+      const countEl = document.getElementById('joinedCount');
+      let currentCount = 153;
+
+      setInterval(() => {
+        if (Math.random() > 0.45) {
+          currentCount += 1;
+          countEl.textContent = currentCount;
+        }
+      }, 9000);
+
+      // Show smooth custom toast feedback when CTA is clicked
+      const joinButtons = document.querySelectorAll('.cta-button');
+      const toast = document.getElementById('toastBanner');
+
+      joinButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          toast.classList.add('show');
+          setTimeout(() => {
+            toast.classList.remove('show');
+          }, 2800);
+        });
+      });
+    });
   </script>
 </body>
 </html>
